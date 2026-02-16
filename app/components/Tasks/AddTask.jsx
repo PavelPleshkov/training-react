@@ -1,5 +1,7 @@
-import { Button, Grid } from "@mui/material";
+import { Grid } from "@mui/material";
+// import { Button, Grid } from "@mui/material";
 import { useState } from "react";
+import Btn from "./Btn";
 
 // let nextId = 2;
 
@@ -88,7 +90,7 @@ export default function AddTask({
       </Grid>
       <Grid container spacing={2} size={8}>
         <Grid container>
-          <Button
+          <Btn
             disabled={isBin}
             variant="contained"
             onClick={() => {
@@ -98,8 +100,19 @@ export default function AddTask({
             }}
           >
             Add
-          </Button>
-          <Button
+          </Btn>
+          {/* <Button
+            disabled={isBin}
+            variant="contained"
+            onClick={() => {
+              if (isBin === false) {
+                addTask();
+              }
+            }}
+          >
+            Add
+          </Button> */}
+          <Btn
             disabled={isBin}
             variant="contained"
             onClick={() => {
@@ -107,10 +120,19 @@ export default function AddTask({
             }}
           >
             Delete completed
-          </Button>
+          </Btn>
+          {/* <Button
+            disabled={isBin}
+            variant="contained"
+            onClick={() => {
+              deleteCompleted();
+            }}
+          >
+            Delete completed
+          </Button> */}
         </Grid>
         <Grid container>
-          <Button
+          <Btn
             disabled={isBin}
             variant="contained"
             onClick={() => {
@@ -126,8 +148,25 @@ export default function AddTask({
             }}
           >
             Mark all
-          </Button>
-          <Button
+          </Btn>
+          {/* <Button
+            disabled={isBin}
+            variant="contained"
+            onClick={() => {
+              setTasks(
+                tasks.map((t) => {
+                  if (t.isDone === false) {
+                    return { ...t, isDone: true };
+                  } else {
+                    return t;
+                  }
+                }),
+              );
+            }}
+          >
+            Mark all
+          </Button> */}
+          <Btn
             disabled={isBin}
             variant="contained"
             onClick={() => {
@@ -139,18 +178,39 @@ export default function AddTask({
             }}
           >
             Unmark all
-          </Button>
-          <Button
+          </Btn>
+          {/* <Button
+            disabled={isBin}
+            variant="contained"
+            onClick={() => {
+              setTasks(
+                tasks.map((t) =>
+                  t.isDone === true ? { ...t, isDone: false } : t,
+                ),
+              );
+            }}
+          >
+            Unmark all
+          </Button> */}
+          <Btn
             variant="contained"
             onClick={() => {
               sortTasks(!isBin ? tasks : bin);
             }}
           >
             Sort {sortOrder === "asc" ? "asc" : "desc"}
-          </Button>
+          </Btn>
+          {/* <Button
+            variant="contained"
+            onClick={() => {
+              sortTasks(!isBin ? tasks : bin);
+            }}
+          >
+            Sort {sortOrder === "asc" ? "asc" : "desc"}
+          </Button> */}
         </Grid>
         <Grid>
-          <Button
+          <Btn
             variant="contained"
             onClick={() => {
               // console.log("bin " + bin);
@@ -158,7 +218,16 @@ export default function AddTask({
             }}
           >
             {!isBin ? "Bin" : "Exit bin"}
-          </Button>
+          </Btn>
+          {/* <Button
+            variant="contained"
+            onClick={() => {
+              // console.log("bin " + bin);
+              setIsBin(isBin ? false : true);
+            }}
+          >
+            {!isBin ? "Bin" : "Exit bin"}
+          </Button> */}
         </Grid>
       </Grid>
     </Grid>

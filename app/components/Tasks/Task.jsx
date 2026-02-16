@@ -1,8 +1,11 @@
 "use client";
 
 import { Delete } from "@mui/icons-material";
-import { Button, Grid } from "@mui/material";
+import { Grid } from "@mui/material";
+// import { Button, Grid } from "@mui/material";
 import { useState } from "react";
+
+import Btn from "./Btn";
 
 export default function Task({
   task,
@@ -114,7 +117,29 @@ export default function Task({
         </Grid>
         <Grid container direction={"row"} size={6} spacing={2}>
           <Grid>
-            <Button
+            <Btn
+              // disabled={false}
+              onClick={() => {
+                if (!isBin) {
+                  setTasks(tasks.filter((t) => t.id !== task.id));
+                  setBin([
+                    {
+                      id: task.id,
+                      text: task.text,
+                      isDone: task.isDone,
+                      date: task.date,
+                    },
+                    ...bin,
+                  ]);
+                } else {
+                  setBin(bin.filter((t) => t.id !== task.id));
+                }
+              }}
+              variant="contained"
+            >
+              <Delete />
+            </Btn>
+            {/* <Button
               sx={{
                 borderColor: "#f3f2f2",
                 backgroundColor: "#1d1d1d",
@@ -142,10 +167,28 @@ export default function Task({
               }}
             >
               <Delete />
-            </Button>
+            </Button> */}
           </Grid>
           <Grid>
-            <Button
+            <Btn
+              disabled={isBin}
+              // sx={{
+              //   color: "#f3f2f2",
+              //   backgroundColor: "#1d1d1d",
+              //   transition: "0.3s",
+
+              //   ":hover": {
+              //     color: "#9c1a1a",
+              //   },
+              // }}
+              variant="contained"
+              onClick={() => {
+                editTask();
+              }}
+            >
+              {isEditable ? "Save" : "Edit"}
+            </Btn>
+            {/* <Button
               disabled={isBin}
               sx={{
                 color: "#f3f2f2",
@@ -162,7 +205,7 @@ export default function Task({
               }}
             >
               {isEditable ? "Save" : "Edit"}
-            </Button>
+            </Button> */}
           </Grid>
         </Grid>
       </Grid>
