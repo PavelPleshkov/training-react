@@ -1,6 +1,6 @@
 // import Image from "next/image";
 
-import { Grid, Stack } from "@mui/material";
+import { Grid } from "@mui/material";
 import Content from "./components/Content";
 import Header from "./components/Header";
 

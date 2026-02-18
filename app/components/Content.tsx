@@ -1,6 +1,5 @@
 import { Stack } from "@mui/material";
-import Timer from "./Timer";
-// import Todo from "./Todo/Todo";
+import Stopwatch from "./Stopwatch/Stopwatch";
 import Tasks from "./Tasks/Tasks";
 
 export default function Content() {
@@ -8,7 +7,7 @@ export default function Content() {
     <>
       <h2 style={{ padding: "0 10px" }}>Hooks</h2>
       <Stack spacing={2}>
-        <Timer />
+        <Stopwatch />
 
         <Tasks />
       </Stack>
