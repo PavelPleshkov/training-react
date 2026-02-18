@@ -1,16 +1,20 @@
 import { Stack } from "@mui/material";
 import Stopwatch from "./Stopwatch/Stopwatch";
 import Tasks from "./Tasks/Tasks";
+import { useContext } from "react";
+import { ThemeContext } from "../ThemeContext";
 
 export default function Content() {
+  const theme = useContext(ThemeContext);
+  const className = "content-" + theme;
+
   return (
-    <>
-      <h2 style={{ padding: "0 10px" }}>Hooks</h2>
+    <div className={className}>
       <Stack spacing={2}>
         <Stopwatch />
 
         <Tasks />
       </Stack>
-    </>
+    </div>
   );
 }

@@ -1,7 +1,8 @@
 import { Grid } from "@mui/material";
 // import { Button, Grid } from "@mui/material";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Btn from "./Btn";
+import { ThemeContext } from "@/app/ThemeContext";
 
 // let nextId = 2;
 
@@ -16,6 +17,8 @@ export default function AddTask({
   setIsBin,
 }) {
   const [text, setText] = useState("");
+  const theme = useContext(ThemeContext);
+  const className = "add-task-" + theme;
 
   // function changeText(e) {
   //   setText(e.target.value);
@@ -67,12 +70,13 @@ export default function AddTask({
       direction={"row"}
       spacing={2}
       alignItems={"center"}
-      style={{ backgroundColor: "#696969", padding: "10px" }}
+      sx={{ padding: "10px" }}
+      className={className}
     >
       <Grid size={4}>
         <input
           style={{
-            backgroundColor: "#363636",
+            backgroundColor: theme === "dark" ? "#363636" : "#ffffff",
             border: "1px solid #1d1d1d",
             borderRadius: "5px",
             outlineColor: "#1d1d1d",

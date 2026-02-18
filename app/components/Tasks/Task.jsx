@@ -3,9 +3,10 @@
 import { Delete } from "@mui/icons-material";
 import { Grid } from "@mui/material";
 // import { Button, Grid } from "@mui/material";
-import { useState } from "react";
+import { useContext, useState } from "react";
 
 import Btn from "./Btn";
+import { ThemeContext } from "@/app/ThemeContext";
 
 export default function Task({
   task,
@@ -18,6 +19,8 @@ export default function Task({
 }) {
   const [selfText, setSelfText] = useState(task.text);
   const [isEditable, setIsEditable] = useState(false);
+
+  const theme = useContext(ThemeContext);
 
   function editTask() {
     if (isEditable) {
@@ -53,6 +56,7 @@ export default function Task({
                 height: "100%",
                 padding: "5px",
                 overflow: "hidden",
+                opacity: task.isDone ? ".5" : "1",
               }}
             >
               <Grid
@@ -108,7 +112,7 @@ export default function Task({
               }}
               style={{
                 width: "100%",
-                backgroundColor: "#363636",
+                backgroundColor: theme === "dark" ? "#363636" : "#ffffff",
                 outlineColor: "#1d1d1d",
                 padding: "5px",
               }}
