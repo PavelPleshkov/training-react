@@ -1,10 +1,7 @@
 import { Grid } from "@mui/material";
-// import { Button, Grid } from "@mui/material";
 import { useContext, useState } from "react";
 import Btn from "./Btn";
 import { ThemeContext } from "@/app/ThemeContext";
-
-// let nextId = 2;
 
 export default function AddTask({
   tasks,
@@ -20,12 +17,7 @@ export default function AddTask({
   const theme = useContext(ThemeContext);
   const className = "add-task-" + theme;
 
-  // function changeText(e) {
-  //   setText(e.target.value);
-  // }
-
   function addTask() {
-    // setTasks([{ id: nextId++, text: text, isDone: false }, ...tasks]);
     setTasks([
       {
         id: Date.now(),
@@ -39,28 +31,16 @@ export default function AddTask({
   }
 
   function deleteCompleted() {
-    // if (!isBin) {
     setTasks(
       tasks.filter((t) => {
         return !t.isDone;
       }),
     );
-    // } else {
     const deletedTasks = tasks.filter((t) => {
-      // console.log(t.isDone ? t : "");
       return t.isDone;
     });
 
-    setBin([
-      // {
-      //   id: deletedTask.id,
-      //   text: deletedTask.text,
-      //   isDone: deletedTask.isDone,
-      // },
-      ...deletedTasks,
-      ...bin,
-    ]);
-    // }
+    setBin([...deletedTasks, ...bin]);
   }
 
   return (
@@ -105,17 +85,6 @@ export default function AddTask({
           >
             Add
           </Btn>
-          {/* <Button
-            disabled={isBin}
-            variant="contained"
-            onClick={() => {
-              if (isBin === false) {
-                addTask();
-              }
-            }}
-          >
-            Add
-          </Button> */}
           <Btn
             disabled={isBin}
             variant="contained"
@@ -125,15 +94,6 @@ export default function AddTask({
           >
             Delete completed
           </Btn>
-          {/* <Button
-            disabled={isBin}
-            variant="contained"
-            onClick={() => {
-              deleteCompleted();
-            }}
-          >
-            Delete completed
-          </Button> */}
         </Grid>
         <Grid container>
           <Btn
@@ -153,23 +113,6 @@ export default function AddTask({
           >
             Mark all
           </Btn>
-          {/* <Button
-            disabled={isBin}
-            variant="contained"
-            onClick={() => {
-              setTasks(
-                tasks.map((t) => {
-                  if (t.isDone === false) {
-                    return { ...t, isDone: true };
-                  } else {
-                    return t;
-                  }
-                }),
-              );
-            }}
-          >
-            Mark all
-          </Button> */}
           <Btn
             disabled={isBin}
             variant="contained"
@@ -183,19 +126,6 @@ export default function AddTask({
           >
             Unmark all
           </Btn>
-          {/* <Button
-            disabled={isBin}
-            variant="contained"
-            onClick={() => {
-              setTasks(
-                tasks.map((t) =>
-                  t.isDone === true ? { ...t, isDone: false } : t,
-                ),
-              );
-            }}
-          >
-            Unmark all
-          </Button> */}
           <Btn
             variant="contained"
             onClick={() => {
@@ -204,34 +134,16 @@ export default function AddTask({
           >
             Sort {sortOrder === "asc" ? "asc" : "desc"}
           </Btn>
-          {/* <Button
-            variant="contained"
-            onClick={() => {
-              sortTasks(!isBin ? tasks : bin);
-            }}
-          >
-            Sort {sortOrder === "asc" ? "asc" : "desc"}
-          </Button> */}
         </Grid>
         <Grid>
           <Btn
             variant="contained"
             onClick={() => {
-              // console.log("bin " + bin);
               setIsBin(isBin ? false : true);
             }}
           >
             {!isBin ? "Bin" : "Exit bin"}
           </Btn>
-          {/* <Button
-            variant="contained"
-            onClick={() => {
-              // console.log("bin " + bin);
-              setIsBin(isBin ? false : true);
-            }}
-          >
-            {!isBin ? "Bin" : "Exit bin"}
-          </Button> */}
         </Grid>
       </Grid>
     </Grid>

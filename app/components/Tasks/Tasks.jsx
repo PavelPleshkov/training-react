@@ -20,9 +20,6 @@ const initialTasks = [
   },
 ];
 
-//TODO
-//add theme using useContext
-
 export default function Tasks() {
   const [tasks, setTasks] = useState(initialTasks);
   const [sortOrder, setSortOrder] = useState("asc");

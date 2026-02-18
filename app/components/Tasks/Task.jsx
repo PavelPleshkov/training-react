@@ -2,7 +2,6 @@
 
 import { Delete } from "@mui/icons-material";
 import { Grid } from "@mui/material";
-// import { Button, Grid } from "@mui/material";
 import { useContext, useState } from "react";
 
 import Btn from "./Btn";
@@ -122,7 +121,6 @@ export default function Task({
         <Grid container direction={"row"} size={6} spacing={2}>
           <Grid>
             <Btn
-              // disabled={false}
               onClick={() => {
                 if (!isBin) {
                   setTasks(tasks.filter((t) => t.id !== task.id));
@@ -143,48 +141,10 @@ export default function Task({
             >
               <Delete />
             </Btn>
-            {/* <Button
-              sx={{
-                borderColor: "#f3f2f2",
-                backgroundColor: "#1d1d1d",
-                transition: "0.3s",
-                ":hover": {
-                  color: "#9c1a1a",
-                },
-              }}
-              variant="contained"
-              onClick={() => {
-                if (!isBin) {
-                  setTasks(tasks.filter((t) => t.id !== task.id));
-                  setBin([
-                    ...bin,
-                    {
-                      id: task.id,
-                      text: task.text,
-                      isDone: task.isDone,
-                      date: task.date,
-                    },
-                  ]);
-                } else {
-                  setBin(bin.filter((t) => t.id !== task.id));
-                }
-              }}
-            >
-              <Delete />
-            </Button> */}
           </Grid>
           <Grid>
             <Btn
               disabled={isBin}
-              // sx={{
-              //   color: "#f3f2f2",
-              //   backgroundColor: "#1d1d1d",
-              //   transition: "0.3s",
-
-              //   ":hover": {
-              //     color: "#9c1a1a",
-              //   },
-              // }}
               variant="contained"
               onClick={() => {
                 editTask();
@@ -192,106 +152,9 @@ export default function Task({
             >
               {isEditable ? "Save" : "Edit"}
             </Btn>
-            {/* <Button
-              disabled={isBin}
-              sx={{
-                color: "#f3f2f2",
-                backgroundColor: "#1d1d1d",
-                transition: "0.3s",
-
-                ":hover": {
-                  color: "#9c1a1a",
-                },
-              }}
-              variant="contained"
-              onClick={() => {
-                editTask();
-              }}
-            >
-              {isEditable ? "Save" : "Edit"}
-            </Button> */}
           </Grid>
         </Grid>
       </Grid>
     </li>
   );
 }
-
-// export default function Task({ tasks, setTasks, id, text, isDone }) {
-//   const [selfText, setSelfText] = useState(text);
-//   const [isEditable, setIsEditable] = useState(false);
-
-//   function editTask() {
-//     setIsEditable((prev) => !prev);
-//   }
-
-//   return (
-//     <li key={id} style={{ padding: "5px" }}>
-//       <Grid container spacing={2} direction={"row"}>
-//         <Grid size={6}>
-//           {!isEditable ? (
-//             <label
-//               style={{
-//                 display: "block",
-//                 width: "100%",
-//                 height: "100%",
-//                 padding: "5px",
-//                 overflow: "hidden",
-//               }}
-//             >
-//               <input
-//                 id={id}
-//                 type="checkbox"
-//                 checked={isDone ? true : false}
-//                 onChange={(e) => {
-//                   setTasks(
-//                     tasks.map((task) => {
-//                       if (task.id === +e.target.id) {
-//                         task.isDone = !isDone;
-//                       }
-//                       return task;
-//                     }),
-//                   );
-//                 }}
-//                 style={{ margin: "0 10px" }}
-//               />
-//               id: {id}, text: <b>{selfText}</b>
-//             </label>
-//           ) : (
-//             <input
-//               type="text"
-//               value={selfText}
-//               onChange={(e) => {
-//                 console.log("work");
-//                 setSelfText(e.target.value);
-//               }}
-//               style={{ width: "100%", backgroundColor: "#fff", padding: "5px" }}
-//             />
-//           )}
-//         </Grid>
-//         <Grid container direction={"row"} size={6} spacing={2}>
-//           <Grid>
-//             <Button
-//               variant="outlined"
-//               onClick={() => {
-//                 setTasks(tasks.filter((task) => task.id !== id));
-//               }}
-//             >
-//               Delete
-//             </Button>
-//           </Grid>
-//           <Grid>
-//             <Button
-//               variant="outlined"
-//               onClick={() => {
-//                 editTask();
-//               }}
-//             >
-//               {isEditable ? "Save" : "Edit"}
-//             </Button>
-//           </Grid>
-//         </Grid>
-//       </Grid>
-//     </li>
-//   );
-// }
